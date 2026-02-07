@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavanya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:radial-gradient(circle at center,#4b0000,#000);
+    color:white;
+}
+
+/* Generic Screen */
+.screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    transition:1.2s ease;
+}
+
+.hidden{
+    opacity:0;
+    pointer-events:none;
+}
+
+/* Lock Screen */
+
+.lock-box{
+    background:rgba(0,0,0,0.6);
+    padding:50px;
+    border-radius:25px;
+    box-shadow:0 0 60px rgba(255,0,0,0.6);
+    backdrop-filter:blur(15px);
+}
+
+.lock-box h2{
+    font-family:'Playfair Display',serif;
+    font-size:35px;
+    color:gold;
+    margin-bottom:20px;
+}
+
+.lock-box input{
+    padding:15px;
+    width:200px;
+    border-radius:30px;
+    border:none;
+    text-align:center;
+    font-size:18px;
+    margin-top:15px;
+}
+
+.error{
+    color:red;
+    margin-top:15px;
+    font-size:14px;
+}
+
+/* Intro */
+
+.glow-text{
+    font-family:'Playfair Display',serif;
+    font-size:60px;
+    color:gold;
+    text-shadow:0 0 20px gold,0 0 40px red;
+}
+
+.button{
+    margin-top:40px;
+    padding:15px 60px;
+    border-radius:50px;
+    border:none;
+    font-size:18px;
+    background:crimson;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 20px crimson;
+}
+
+.button:hover{
+    background:gold;
+    color:black;
+    transform:scale(1.1);
+}
+
+/* Message Card */
+
+.card{
+    max-width:800px;
+    padding:50px;
+    border-radius:25px;
+    background:rgba(0,0,0,0.6);
+    box-shadow:0 0 60px rgba(255,0,0,0.6);
+    backdrop-filter:blur(15px);
+}
+
+.card h1{
+    font-family:'Playfair Display',serif;
+    font-size:45px;
+    color:gold;
+    margin-bottom:20px;
+}
+
+.card p{
+    line-height:1.8;
+    margin:20px 0;
+    font-size:18px;
+}
+
+/* Proposal */
+
+.final-title{
+    font-family:'Playfair Display',serif;
+    font-size:75px;
+    color:gold;
+    text-shadow:0 0 30px gold;
+}
+
+.ring{
+    font-size:70px;
+    margin:20px;
+}
+
+.choice-btn{
+    margin:20px;
+    padding:18px 60px;
+    font-size:24px;
+    border-radius:50px;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:gold;
+    color:black;
+}
+
+.no{
+    background:crimson;
+    color:white;
+}
+
+.choice-btn:hover{
+    transform:scale(1.15);
+}
+
+/* Animation Layer */
+
+.effect-layer{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh);opacity:1;}
+    100%{transform:translateY(110vh);opacity:0;}
+}
+
+.effect{
+    position:absolute;
+    animation:fall linear forwards;
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="effect-layer" id="effects"></div>
+
+<!-- LOCK SCREEN -->
+<div class="screen" id="lock">
+    <div class="lock-box">
+        <h2>Please Enter Your Date of Birth To Login</h2>
+        <input type="password" id="password" placeholder="Enter Here">
+        <br>
+        <button class="button" onclick="checkPassword()">Unlock ❤️</button>
+        <div class="error" id="errorMsg"></div>
+    </div>
+</div>
+
+<!-- INTRO -->
+<div class="screen hidden" id="intro">
+    <div class="glow-text">For Lavanya ❤️</div>
+    <button class="button" onclick="showMessage()">Enter My Heart</button>
+</div>
+
+<!-- MESSAGE -->
+<div class="screen hidden" id="message">
+    <div class="card">
+        <p><strong>Lavanya,</strong></p>
+
+<p>
+I don’t know big poetic words, but I know one simple truth — my life feels better, calmer, and happier because you are in it. Before you, I never really thought much about the future. Now whenever I think about the years ahead, I automatically imagine you standing next to me, smiling the way you do.
+</p>
+
+<p>
+You’ve seen my good days, my stressed days, my confused moments, and still you stayed. That means more to me than I can ever explain. I may not always be perfect, but one thing I’m completely sure about is that I want to keep choosing you, every single day, for the rest of my life.
+</p>
+
+<p>
+I don’t promise a life without problems, but I promise that whatever comes, you will never face it alone. I will be there — as your partner, your biggest supporter, and the person who loves you more than words can properly show.
+</p>
+
+<p>
+Lavanya, I want to build my future with you… all the simple days, all the crazy dreams, everything.
+</p>
+
+        <button class="button" onclick="showProposal()">Continue ❤️</button>
+    </div>
+</div>
+
+<!-- PROPOSAL -->
+<div class="screen hidden" id="proposal">
+    <div class="final-title">Will You Marry Me?</div>
+    <div class="ring">💍</div>
+    <div>
+        <button class="choice-btn yes" onclick="yesAnswer()">YES ❤️</button>
+        <button class="choice-btn no" onclick="noAnswer()">NO 😢</button>
+    </div>
+</div>
+
+<script>
+
+function checkPassword(){
+    const input = document.getElementById("password").value;
+    const music = document.getElementById("bgMusic");
+
+    if(input === "10"){
+
+        // 🎵 START MUSIC AFTER UNLOCK
+        music.volume = 0.7;
+        music.play().catch(err => console.log(err));
+
+        document.getElementById("lock").classList.add("hidden");
+        setTimeout(()=>{
+            document.getElementById("intro").classList.remove("hidden");
+        },800);
+    }else{
+        document.getElementById("errorMsg").innerText =
+        "Access Denied ❤️ Only Special Date Works";
+    }
+}
+
+function showMessage(){
+    document.getElementById("intro").classList.add("hidden");
+    setTimeout(()=>{
+        document.getElementById("message").classList.remove("hidden");
+    },800);
+}
+
+function showProposal(){
+    document.getElementById("message").classList.add("hidden");
+    setTimeout(()=>{
+        document.getElementById("proposal").classList.remove("hidden");
+    },800);
+}
+
+function createEffect(symbol, size, duration){
+    const el=document.createElement("div");
+    el.className="effect";
+    el.innerHTML=symbol;
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=size+"px";
+    el.style.animationDuration=duration+"s";
+    document.getElementById("effects").appendChild(el);
+    setTimeout(()=>el.remove(),duration*1000);
+}
+
+function yesAnswer(){
+    for(let i=0;i<150;i++){
+        setTimeout(()=>{
+            const items=["🌹","🌸","✨","🎆","🎇","💖"];
+            createEffect(
+                items[Math.floor(Math.random()*items.length)],
+                20+Math.random()*50,
+                4+Math.random()*3
+            );
+        },i*50);
+    }
+}
+
+function noAnswer(){
+    for(let i=0;i<120;i++){
+        setTimeout(()=>{
+            createEffect("😭",25+Math.random()*40,5);
+        },i*60);
+    }
+}
+
+</script>
+
+</body>
+</html>
